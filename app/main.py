@@ -9,7 +9,7 @@ from fastapi.templating import Jinja2Templates
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from app.config import Settings
 from app.demo import demo_events
-from app.services import CATEGORIES, STATUSES, TZ, date_label, now, price_label, sort_key
+from app.services import CATEGORIES, STATUSES, TZ, date_label, now, price_label, sort_key, timestamp_label
 
 PACKAGE = Path(__file__).resolve().parent
 CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://www.ign.es/wmts/ign-base; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
@@ -21,6 +21,7 @@ def create_app(settings=None, clock=now):
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(settings.allowed_hosts))
     templates = Jinja2Templates(directory=str(PACKAGE / "templates"))
     templates.env.globals.update(price_label=price_label, date_label=date_label, categories=CATEGORIES, statuses=STATUSES)
+    templates.env.filters["timestamp_label"] = timestamp_label
     app.mount("/static", StaticFiles(directory=PACKAGE / "static"), name="static")
 
     @app.middleware("http")

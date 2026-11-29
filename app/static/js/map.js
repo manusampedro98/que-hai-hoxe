@@ -12,16 +12,9 @@ const node = (tag, text) => {
 
 export function createMapView({ getView, setView, onDetail, eventLink, consentKey }) {
   const cards = document.querySelector("#cards");
-  const controls = node("div");
-  controls.className = "view-switch";
-  controls.setAttribute("aria-label", "Vista de resultados");
-  const list = node("button", "Lista");
-  const mapButton = node("button", "Mapa");
-  for (const button of [list, mapButton]) {
-    button.type = "button";
-    controls.append(button);
-  }
-  document.querySelector(".results-heading").append(controls);
+  const controls = document.querySelector(".view-switch");
+  const list = controls.querySelector('[data-view="list"]');
+  const mapButton = controls.querySelector('[data-view="map"]');
   const host = node("div");
   host.hidden = true;
   cards.before(host);

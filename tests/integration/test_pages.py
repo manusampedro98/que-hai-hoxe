@@ -37,7 +37,8 @@ def test_public_pages_reuse_templates_and_minimise_data(tmp_path):
     assert {"description", "tickets_url", "provenance", "external_id"}.isdisjoint(event)
     assert pages.public_catalogue([candidate], venues, CHECKED)["events"][0]["id"] == event["id"]
     pages.write_site(tmp_path, BASE, catalogue)
-    assert audit_site(tmp_path, BASE) == 20
+    assert audit_site(tmp_path, BASE) == 22
+    assert f'src="{BASE}static/art/costa-atlantica.png"' in (tmp_path / "index.html").read_text(encoding="utf-8")
     detail = (tmp_path / "events" / event["id"] / "index.html").read_text(encoding="utf-8")
     assert "Música &amp; cultura" in detail and "Texto editorial da fonte" not in detail
     assert f'href="{BASE}"' in detail

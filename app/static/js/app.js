@@ -4,18 +4,23 @@ import {
   dateLabel,
   localDay,
   interval,
+  shift,
 } from "./rules.mjs";
 import { createMapView, hasPosition } from "./map.js";
+import "./card-motion.js";
 const $ = (selector) => document.querySelector(selector);
 const publicRoot = document.documentElement.dataset.siteRoot;
 const home = publicRoot || "/";
 const filterSeparator = publicRoot ? "#" : "?";
+const calendarLabel = new Intl.DateTimeFormat("es-ES", {
+  day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+});
 const eventLink = (id) => `${home}events/${encodeURIComponent(id)}${publicRoot ? "/" : ""}`;
 const storageKey = (key) => publicRoot ? `${publicRoot}:${key}` : key;
 const categories = {
-  music: ["♪", "Música"],
-  festival: ["✦", "Fiestas"],
-  culture: ["◇", "Cultura"],
+  music: "Música",
+  festival: "Fiestas",
+  culture: "Cultura",
 };
 const statuses = {
   cancelled: "Cancelado",
@@ -49,6 +54,8 @@ if ($("#back")) {
   if (previous?.startsWith(home + filterSeparator)) $("#back").href = previous;
 }
 if ($("#cards")) {
+  const icons = $("#card-icons").content;
+  const icon = (name) => icons.querySelector(`[data-icon="${name}"]`).cloneNode(true);
   const params = new URLSearchParams(publicRoot ? location.hash.slice(1) : location.search);
   const state = {
     q: (params.get("q") || "").slice(0, 120),
@@ -100,21 +107,21 @@ if ($("#cards")) {
   }
   function card(e) {
     const article = element("article", undefined, "card");
+    const category = Object.hasOwn(categories, e.category) ? e.category : "culture";
+    article.dataset.category = category;
+    const body = element("div", undefined, "card-body");
     const top = element("div", undefined, "card-top");
-    const [symbol, label] = categories[e.category] || categories.culture;
-    const icon = element("span", symbol, "category-icon");
-    icon.setAttribute("aria-hidden", "true");
-    top.append(icon, element("span", label.toUpperCase(), "category"));
-    article.append(top);
+    top.append(icon(category), element("span", categories[category], "category"));
+    body.append(top);
     if (statuses[e.status])
-      article.append(element("div", statuses[e.status], "state"));
+      body.append(element("div", statuses[e.status], "state state-warning"));
     if (
       e.status === "scheduled" &&
       e.date.ends_at &&
       new Date(e.date.starts_at) < new Date(Date.now() + serverOffset) &&
       new Date(e.date.ends_at) > new Date(Date.now() + serverOffset)
     )
-      article.append(element("div", "En curso", "state"));
+      body.append(element("div", "En curso", "state"));
     const title = element("h3");
     const link = element("a", e.title);
     link.href = eventLink(e.id);
@@ -125,22 +132,23 @@ if ($("#cards")) {
     const date = element("p");
     const time = element("time", dateLabel(e.date));
     time.dateTime = e.date.starts_at || e.date.start_date;
-    date.append(time);
-    article.append(
-      title,
-      date,
-      element(
-        "p",
-        [e.venue.municipality, e.venue.name].filter(Boolean).join(" · ") ||
-          "Ubicación no disponible",
-      ),
-    );
+    date.append(icon("calendar"), time);
+    const venue = element("p");
+    const location = [e.venue.municipality, e.venue.name].filter(Boolean).join(" · ");
+    venue.append(icon("pin"), element("span", location || "Ubicación no disponible"));
+    body.append(title, date, venue);
     const price = element("div", undefined, "price-row");
+    const arrow = element("span", undefined, "card-arrow");
+    arrow.append(icon("arrow"));
     price.append(
+      element("span", "Precio", "price-label"),
       element("span", priceLabel(e.price), "price"),
-      element("span", "↗"),
+      arrow,
     );
-    article.append(price);
+    price.prepend(icons.querySelector(`[data-print="${category}"]`).cloneNode(true));
+    const ticket = element("div", undefined, "ticket");
+    ticket.append(body, price);
+    article.append(ticket);
     return article;
   }
   function render() {
@@ -153,9 +161,12 @@ if ($("#cards")) {
     mapView.update(events, data.events.some(hasPosition));
     $("#results-title").textContent =
       `${events.length} ${events.length === 1 ? "evento" : "eventos"}${data.demo_mode ? " de demostración" : ""}`;
-    const [a, b] = interval(today, state.period);
-    $("#range").textContent =
-      `Del ${a.split("-").reverse().join("/")} al ${b.split("-").reverse().join("/")} (fin excluido) · Europe/Madrid`;
+    const [firstDay, endExclusive] = interval(today, state.period);
+    const days = calendarLabel.formatRange(
+      new Date(firstDay + "T12:00:00Z"),
+      new Date(shift(endExclusive, -1) + "T12:00:00Z"),
+    );
+    $("#range").textContent = days + " · Hora de Galicia";
     $("#status").replaceChildren();
     if (retryAfter) showLoadError();
     if (!events.length) {

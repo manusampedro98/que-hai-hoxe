@@ -1,0 +1,33 @@
+{% macro print_art(category) -%}
+<svg class="category-art" data-print="{{ category }}" viewBox="0 0 144 90" width="144" height="90" aria-hidden="true" focusable="false">
+  {% if category == 'music' %}
+  <rect width="144" height="90" fill="#f79673"/>
+  <path d="M0 50 144 8v15L0 69z" fill="#ffcb9e"/>
+  <circle cx="86" cy="44" r="53" fill="#352936"/>
+  <g fill="none" stroke="#a36465" stroke-width="1.5">
+    {% for radius in [47, 42, 37, 32, 27] %}<circle cx="86" cy="44" r="{{ radius }}"/>{% endfor %}
+  </g>
+  <circle cx="86" cy="44" r="19" fill="#ffcc99"/>
+  <path d="M68 49a19 19 0 0 0 36-10z" fill="#eb795f"/>
+  <circle cx="86" cy="44" r="3" fill="#352936"/>
+  <path d="m8 8 0 35 45 22" fill="none" stroke="#fff0d4" stroke-width="4"/>
+  <path d="m48 58 12 6-4 8-12-6z" fill="#fff0d4"/>
+  {% elif category == 'festival' %}
+  <rect width="144" height="90" fill="#f4c66b"/>
+  <circle cx="118" cy="9" r="24" fill="#ffe4a6"/>
+  <path d="M-5 6q73 43 156 1M-5 49q76 31 156-5" fill="none" stroke="#4b3747" stroke-width="2"/>
+  <g fill="#ad493d"><path d="m8 13 22 8-17 18zM84 25l21-3-8 21zM41 61l23 2-13 20z"/></g>
+  <g fill="#41636a"><path d="m34 22 22 4-15 21zM111 20l22-6-6 22zM71 63l22-2-8 20z"/></g>
+  <g fill="#fff0d4"><path d="m59 26 21 0-10 22zM14 55l22 5-15 16zM98 60l22-5-7 20z"/></g>
+  {% else %}
+  <rect width="144" height="90" fill="#a7c6e5"/>
+  <circle cx="116" cy="16" r="13" fill="#f5e4b7"/>
+  <path d="M0 79 144 52v38H0z" fill="#6588a8"/>
+  <path d="M20 78V40a37 37 0 0 1 74 0v38z" fill="#f3e9d4"/>
+  <path d="M32 78V40a25 25 0 0 1 50 0v38z" fill="#537593"/>
+  <path d="M44 78V42a14 14 0 0 1 28 0v36z" fill="#243f57"/>
+  <path d="M11 77h85v5H11zm-7 7h100v6H4z" fill="#e5d9c5"/>
+  <path d="m93 77 32-9 10 3-39 11zM104 84l31-9 9 2-40 13z" fill="#42627e"/>
+  {% endif %}
+</svg>
+{%- endmacro %}

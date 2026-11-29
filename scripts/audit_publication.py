@@ -26,6 +26,7 @@ ROOT_SOURCE = {
     ".gitignore", "README.md", "pyproject.toml", "requirements.lock", "requirements-dev.lock",
     "requirements-pages.lock", ".github/workflows/pages.yml", "docs/LEAFLET_MANIFEST.json",
     "scripts/audit_publication.py",
+    "docs/capturas/portada-v2.png", "docs/capturas/cartelera-v1.png", "docs/capturas/cartelera-v2.png",
 }
 
 

@@ -2,6 +2,20 @@
 
 Radar de eventos de Galicia con búsqueda por municipio, categoría, fecha y hora de inicio. Las fichas enlazan a la información oficial. El mapa muestra recintos con coordenadas comprobadas.
 
+[**Ver la agenda en directo**](https://manusampedro98.github.io/que-hai-hoxe/)
+
+![Portada de Que Hai Hoxe? con la costa ilustrada y los filtros de la agenda](docs/capturas/portada-v2.png)
+
+## Evolución del diseño
+
+Las dos capturas muestran los mismos cinco conciertos del catálogo de la Xunta, con el filtro Música y la semana del 29 de noviembre de 2026. Ambas se tomaron a 1200 px de ancho.
+
+| Primera versión | Frontend v2 |
+| --- | --- |
+| ![Primera cartelera con el precio al pie de cada tarjeta](docs/capturas/cartelera-v1.png) | ![Cartelera actual con un vinilo y el precio en el talón de cada entrada](docs/capturas/cartelera-v2.png) |
+
+Cada categoría tiene un motivo que acompaña al evento hasta su ficha. Música lleva un vinilo, Cultura una arcada y Fiestas una guirnalda de banderines. Las entradas se inclinan al pasar el ratón y responden al toque en móvil. Con el movimiento reducido, el foco y el color indican la interacción.
+
 ## Ver la web y el backend
 
 - **Web en GitHub Pages.** El enlace del despliegue aparece en el entorno **github-pages** del repositorio. La web pública lee un JSON y fichas HTML generadas previamente.

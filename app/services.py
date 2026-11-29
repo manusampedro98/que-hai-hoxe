@@ -57,6 +57,15 @@ def date_label(event):
     return f"{first} · {hour}"
 
 
+def timestamp_label(value):
+    if len(value) == 10:
+        return date.fromisoformat(value).strftime("%d/%m/%Y")
+    stamp = datetime.fromisoformat(value)
+    if stamp.tzinfo:
+        stamp = stamp.astimezone(TZ)
+    return stamp.strftime("%d/%m/%Y, %H:%M")
+
+
 def sort_key(event):
     d = event["date"]
     return d["start_date"], d["starts_at"] is None, d["starts_at"] or "", event["title"].casefold(), event["id"]

@@ -16,7 +16,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from app.importers.axenda import FIELDS, fetch_axenda
 from app.importers.transport import HOST, SourceError, get_spaces
-from app.services import CATEGORIES, STATUSES, TZ, date_label, now, overlaps, price_label, sort_key
+from app.services import CATEGORIES, STATUSES, TZ, date_label, now, overlaps, price_label, sort_key, timestamp_label
 
 PACKAGE = Path(__file__).resolve().parent
 DATASET = "https://abertos.xunta.gal/catalogo/cultura-ocio-deporte/-/dataset/0045/axenda-cultura-galicia"
@@ -28,9 +28,11 @@ PUBLIC_CSP = (
     "https://www.ign.es/wmts/ign-base; connect-src 'self'; base-uri 'none'; form-action 'none'"
 )
 ASSETS = (
+    "art/costa-atlantica.png",
     "css/app.css",
     "icons/radar.svg",
     "js/app.js",
+    "js/card-motion.js",
     "js/map.js",
     "js/rules.mjs",
     "vendor/leaflet/LICENSE",
@@ -168,6 +170,7 @@ def public_catalogue(candidates, venues, checked):
 def write_site(root, base, catalogue):
     templates = Environment(loader=FileSystemLoader(PACKAGE / "templates"), autoescape=select_autoescape())
     templates.globals.update(price_label=price_label, date_label=date_label, categories=CATEGORIES, statuses=STATUSES)
+    templates.filters["timestamp_label"] = timestamp_label
     imported_at = catalogue["last_successful_import_at"]
     imported_label = datetime.fromisoformat(imported_at).astimezone(TZ).strftime("%d/%m/%Y, %H:%M")
     context = dict(static_site=True, site_root=base, static_csp=PUBLIC_CSP, demo=False,

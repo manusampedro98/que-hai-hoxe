@@ -1,0 +1,20 @@
+{% set paths = {
+  'sun': 'M3 16h18M5 20h14M7 16a5 5 0 0 1 10 0M12 3v3M4.9 7.1 7 9.2M19.1 7.1 17 9.2',
+  'music': 'M9 16V6l11-2v10M9 9l11-2M9 16c0 1.7-1.4 3-3.4 3S3 18 3 16.8s1.4-2.7 3.4-2.7c1.1 0 2 .3 2.6.9M20 14c0 1.7-1.4 3-3.4 3s-2.6-1-2.6-2.2 1.4-2.7 3.4-2.7c1.1 0 2 .3 2.6.9',
+  'festival': 'M2 5q10 6 20 0M4 6l1 8 5-6M12 8l4 7 4-9',
+  'culture': 'm3 9 9-5 9 5H3Zm2 11h14M7 12v5m5-5v5m5-5v5',
+  'calendar': 'M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1ZM8 3v4m8-4v4M4 10h16m-12 4h2m3 0h2',
+  'pin': 'M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Zm-5 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  'search': 'M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0Zm-1.5 4.5L21 21',
+  'reset': 'M4 5v5h5M4.5 10a7.5 7.5 0 1 1 .8 7',
+  'list': 'M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1',
+  'map': 'm3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15',
+  'ticket': 'M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6Zm12 0v2m0 3v2m0 3v2',
+  'arrow': 'M4 12h15m-6-6 6 6-6 6',
+  'back': 'M20 12H5m6-6-6 6 6 6',
+  'external': 'M6 18 18 6M8 6h10v10'
+} %}
+
+{% macro icon(name) -%}
+<svg class="icon" data-icon="{{ name }}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="{{ paths[name] }}"/></svg>
+{%- endmacro %}
