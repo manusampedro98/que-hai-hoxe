@@ -200,8 +200,6 @@ fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
   --heading-paper: #fff0c9;
   --category-type: "Trebuchet MS", system-ui, sans-serif;
 }
-#categories [data-category="music"] { border-radius: 5px; }
-#categories [data-category="culture"] { border-radius: 16px 16px 5px 5px; }
 .category-art { display: block; width: 100%; height: auto; pointer-events: none; }
 .card { position: relative; display: grid; min-width: 0; }
 .ticket {
