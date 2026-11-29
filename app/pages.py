@@ -171,6 +171,7 @@ def write_site(root, base, catalogue):
     templates = Environment(loader=FileSystemLoader(PACKAGE / "templates"), autoescape=select_autoescape())
     templates.globals.update(price_label=price_label, date_label=date_label, categories=CATEGORIES, statuses=STATUSES)
     templates.filters["timestamp_label"] = timestamp_label
+    templates.globals["css_revision"] = hashlib.sha256((PACKAGE / "static/css/app.css").read_bytes()).hexdigest()[:12]
     imported_at = catalogue["last_successful_import_at"]
     imported_label = datetime.fromisoformat(imported_at).astimezone(TZ).strftime("%d/%m/%Y, %H:%M")
     context = dict(static_site=True, site_root=base, static_csp=PUBLIC_CSP, demo=False,

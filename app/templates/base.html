@@ -6,7 +6,7 @@
   {% if static_site %}<meta http-equiv="Content-Security-Policy" content="{{ static_csp }}"><meta name="referrer" content="no-referrer">{% endif %}
   <title>{% block title %}Que Hai Hoxe? · Radar de eventos de Galicia{% endblock %}</title>
   <link rel="icon" href="{{ site_root|default('/') }}static/icons/radar.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ site_root|default('/') }}static/css/app.css">
+  <link rel="stylesheet" href="{{ site_root|default('/') }}static/css/app.css{% if static_site %}?v={{ css_revision }}{% endif %}">
   <script type="module" src="{{ site_root|default('/') }}static/js/app.js"></script>
 </head>
 <body>
