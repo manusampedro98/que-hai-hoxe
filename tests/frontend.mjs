@@ -60,6 +60,12 @@ const state = {
   period: "today",
 };
 assert(matches(event, state, "2026-10-28"));
+for (const category of ["performing-arts", "exhibitions"]) {
+  const item = { ...event, category };
+  assert(matches(item, { ...state, category }, "2026-10-28"));
+  assert(matches(item, { ...state, category: "" }, "2026-10-28"));
+  assert(!matches(item, state, "2026-10-28"));
+}
 assert(!matches(event, { ...state, category: "festival" }, "2026-10-28"));
 assert(!matches(event, state, "2026-10-29"));
 assert(!matches(event, { ...state, period: "tomorrow" }, "2026-10-28"));

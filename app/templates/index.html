@@ -33,7 +33,7 @@
     <fieldset class="category-filter"><legend>Categoría</legend>
       <div class="chips" id="categories">
         <button type="button" data-value="" aria-pressed="true">Todas</button>
-        {% for value, label in [('music','Música'), ('festival','Fiestas'), ('culture','Cultura')] %}
+        {% for value, label in categories.items() %}
         <button type="button" data-value="{{ value }}" data-category="{{ value }}" aria-pressed="false">{{ icon(value) }}{{ label }}</button>
         {% endfor %}
       </div>
@@ -56,8 +56,8 @@
   <p class="source-note">El catálogo recoge una selección de eventos de Galicia. Confirma los detalles con la fuente antes de desplazarte.</p>
 </section>
 <template id="card-icons">
-  {% for name in ['music', 'festival', 'culture', 'calendar', 'pin', 'arrow'] %}{{ icon(name) }}{% endfor %}
-  {% for category in ['music', 'festival', 'culture'] %}{{ print_art(category) }}{% endfor %}
+  {% for name in categories|list + ['calendar', 'pin', 'arrow'] %}{{ icon(name) }}{% endfor %}
+  {% for category in categories %}{{ print_art(category) }}{% endfor %}
 </template>
 <noscript><p>Activa JavaScript para buscar y filtrar el catálogo{% if not static_site %} local{% endif %}.</p></noscript>
 <template id="map-ui"><div class="map-panel" aria-label="Mapa de eventos"><p id="map-count" aria-live="polite"></p><div id="map-consent" class="map-notice"><p>Al activar el mapa, el IGN recibe tu IP y el área visualizada para servir las teselas. {% if not static_site %}El catálogo permanece en tu PC. {% endif %}No se utiliza tu geolocalización.</p><p><a href="https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf" target="_blank" rel="noopener noreferrer">Condiciones del servicio IGN · CC BY 4.0</a></p><button type="button" id="activate-map" class="button">Activar mapa del IGN</button></div><p id="map-message" role="status"></p><div id="event-map" hidden aria-label="Mapa interactivo. La lista completa sigue disponible debajo."></div></div></template>

@@ -119,6 +119,57 @@ def test_source_mapping_and_coarse_coordinates():
     with pytest.raises(ValueError):local_instant('2026-03-29 02:30:00')
 
 
+@pytest.mark.parametrize(('tid', 'title', 'category'), [
+    (None, '<b>MÚSICA</b> en el parque', 'music'),
+    (None, 'Musica na praza', 'music'),
+    (14, 'O libro da selva. O musical', 'music'),
+    (70, 'Festival musical', 'music'),
+    (None, 'Bandas musicais', 'music'),
+    (None, 'Concertos de outono', 'music'),
+    (None, 'Recital de piano', 'music'),
+    (None, 'Concerto de Entroido', 'music'),
+    (70, 'Gran verbena con música en directo', 'festival'),
+    (None, 'Romaría de San Brais', 'festival'),
+    (None, 'Festas patronais con música', 'festival'),
+    (None, 'Entroido dos Xenerais', 'festival'),
+    (None, 'Noite de San Xoán', 'festival'),
+    (None, 'Festival de cine', 'culture'),
+    (18, 'Contos de Samaín', 'culture'),
+    (None, 'Una historia antimúsica', 'culture'),
+    (None, 'Taller de música', 'culture'),
+    (None, 'Recital poético', 'culture'),
+    (2, 'Luísa Villalta. Música, palabra e compromiso', 'exhibitions'),
+    (2, 'Música en Galicia', 'exhibitions'),
+    (14, 'Hamlet', 'performing-arts'),
+    (14, 'Teatro con música incidental', 'performing-arts'),
+    (14, 'Hamlet con acompañamiento musical', 'performing-arts'),
+    (14, 'Comedia musical de inverno', 'music'),
+    (None, 'Mostra de fotografía', 'exhibitions'),
+    (None, 'Mostra de teatro', 'performing-arts'),
+    (None, 'Contos de Samaín', 'culture'),
+    (None, 'Verbena con música en directo', 'festival'),
+    (26, 'Festival musical', 'music'),
+    (26, 'Festival', 'culture'),
+    (70, 'Zarzuela en la plaza', 'music'),
+    (4, 'Festas na vila', 'exhibitions'),
+    (18, 'Historias de teatro', 'culture'),
+    (15, 'Danza musical', 'performing-arts'),
+    (None, 'Festival de cine musical', 'culture'),
+    (None, 'Presentación de un libro de teatro', 'culture'),
+    (None, 'Monólogos na praza', 'performing-arts'),
+    (21, 'Bebés e a ciencia musical', 'culture'),
+    (7, 'Noite de verbena', 'music'),
+    (551, 'Festival musical', 'festival'),
+])
+def test_source_categories_use_title_when_the_type_is_not_specific(tid, title, category):
+    row = raw_event(1)
+    row.update(titulo=title, tipoEvento={'tid': tid} if tid is not None else None)
+    event = Candidate.model_validate(map_event(row))
+    assert event.category == category
+    assert event.provenance['external_category'] == (row['tipoEvento'] or {})
+    assert event.provenance['mapping_version'] == 3
+
+
 def test_source_date_only_and_postponed_without_new_date():
     row=raw_event(1)
     row['data']={'dataInicio':'2026-10-28','dataFin':'2026-10-30'}

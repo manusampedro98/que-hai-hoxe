@@ -2,6 +2,7 @@ import hashlib
 import json
 import re
 import time
+import unicodedata
 from datetime import datetime,timedelta,timezone
 from html.parser import HTMLParser
 from app.importers.transport import get_page,SourceError
@@ -10,7 +11,40 @@ from app.services import now,TZ
 
 # IDs confirmed against the live official taxonomies on 2026-10-28.
 MUSIC={7,8,9,10,11,12,74,75,76,77}
-FESTIVAL={26,549,551,2162}
+FESTIVAL={549,551,2162}
+EXHIBITIONS = {2, 3, 4, 5, 6}
+PERFORMING_ARTS = {14, 15, 16, 17, 19}
+CULTURAL_FORMATS = {18, 20, 21, 22, 23, 69, 122}
+MUSICAL = re.compile(r'\b(?:musical|musicales|musicais)\b')
+THEATRE_MUSICAL = re.compile(
+    r'(?:^|[.:(«–—-]\s*|\b(?:o|el|un|the|teatro|comedia|espectaculo|adaptacion|version)\s+)'
+    r'(?:musical|musicales|musicais)\b'
+)
+STAGE_TITLE = re.compile(r'\b(?:teatros?|danzas?|circos?|titeres?|monicreques?|marionetas?|'
+                         r'maxia|magia|monologos?)\b')
+EXHIBITION_TITLE = re.compile(
+    r'\b(?:exposicion(?:es|s)?|(?:mostras?|muestras?)\s+(?:(?:de|da|do)\s+)?'
+    r'(?:fotografias?|fotograficas?|pinturas?|esculturas?|divulgacion|artes?\s+plasticas?|ilustracion(?:es|s)?))\b'
+)
+MUSIC_TITLE = re.compile(
+    r'\b(?:musica(?:s|l(?:es)?|is)?|conciertos?|concertos?|operas?|zarzuelas?|filh?armonias?|'
+    r'recita(?:l(?:es)?|is)\s+(?:liric[oa]s?|de\s+(?:canto|piano|guitarra|violin)))\b'
+)
+FESTIVAL_TITLE = re.compile(
+    r'\b(?:verbenas?|romerias?|romarias?|foliadas?|'
+    r'(?:fiestas?|festas?)\s+(?:popular(?:es)?|patrona(?:l(?:es)?|is)|(?:de|do)\s+barrio))\b'
+)
+CELEBRATION_TITLE = re.compile(
+    r'^(?:fiestas?|festas?)\b|\b(?:entroidos?|carnava(?:l(?:es)?|is)|magostos?|samain|'
+    r'noche\s+de\s+san\s+juan|noite\s+de\s+san\s+xoan)\b'
+)
+CULTURE_PREFIX = re.compile(
+    r'^(?:obradoiros?|taller(?:es)?|proxeccions?|proyeccion(?:es)?|'
+    r'cine(?:ma)?|(?:festival|ciclo|mostra|muestra)\s+de\s+cine(?:ma)?|presentacion(?:es|s)?|'
+    r'conferencias?|charlas?|documenta(?:l(?:es)?|is)|visitas?\s+guiadas?|'
+    r'contos?|cuentos?|contacontos|cuentacuentos|'
+    r'recita(?:l(?:es)?|is)\s+poetic[oa]s?|opera\s+prima)\b'
+)
 FIELDS='id,nid,traducionId,idioma,data,dataOrixinal,estado,lugarCelebracion,titulo,entrada,corpo,tipoEvento,tipoEntrada,url,dataActualizacion'
 
 
@@ -51,6 +85,39 @@ def local_instant(value):
     return a
 
 
+def event_category(tid, title):
+    if tid in MUSIC:
+        return 'music'
+    if tid in FESTIVAL:
+        return 'festival'
+    if tid in EXHIBITIONS:
+        return 'exhibitions'
+    if tid in CULTURAL_FORMATS:
+        return 'culture'
+
+    decomposed = unicodedata.normalize('NFD', title.casefold())
+    normalized = ''.join(character for character in decomposed if not unicodedata.combining(character))
+    if tid in PERFORMING_ARTS:
+        if tid == 14 and THEATRE_MUSICAL.search(normalized):
+            return 'music'
+        return 'performing-arts'
+    if CULTURE_PREFIX.match(normalized):
+        return 'culture'
+    if EXHIBITION_TITLE.search(normalized):
+        return 'exhibitions'
+    if FESTIVAL_TITLE.search(normalized):
+        return 'festival'
+    if MUSIC_TITLE.match(normalized):
+        return 'music'
+    if STAGE_TITLE.search(normalized) and not MUSICAL.search(normalized):
+        return 'performing-arts'
+    if MUSIC_TITLE.search(normalized):
+        return 'music'
+    if CELEBRATION_TITLE.search(normalized):
+        return 'festival'
+    return 'culture'
+
+
 def map_event(raw):
     if not isinstance(raw,dict) or type(raw.get('id')) is not int:raise ValueError('Schema id')
     data=raw['data']
@@ -82,8 +149,9 @@ def map_event(raw):
     free=any(isinstance(p,dict) and p.get('tid')==71 and p.get('nome')=='Entrada de balde' for p in (raw.get('tipoEntrada') or []))
     source_url=raw.get('url')
     description='\n\n'.join(filter(None,[plain(raw.get('entrada')),plain(raw.get('corpo'))])) or None
-    return dict(external_id=str(raw['id']),title=plain(raw.get('titulo')) or '',description=description,
-        category='music' if tid in MUSIC else 'festival' if tid in FESTIVAL else 'culture',
+    title = plain(raw.get('titulo')) or ''
+    return dict(external_id=str(raw['id']),title=title,description=description,
+        category=event_category(tid, title),
         date=dict(start_date=first.date().isoformat(),end_date=finish.date().isoformat() if finish and finish>first else None,
             starts_at=None if date_only else first.isoformat(),ends_at=finish.isoformat() if finish and finish>first and not date_only else None,precision='date' if date_only else 'datetime'),
         venue=dict(name=location.get('nome') or None,municipality=town.get('nome') or None,municipality_code=str(town['cod_ine']) if town.get('cod_ine') else None,
@@ -91,7 +159,7 @@ def map_event(raw):
         price=dict(type='free',amount_minor=0,currency=None,evidence='Axenda: tipoEntrada tid=71, Entrada de balde') if free else dict(type='unknown'),
         source=dict(name='Fonte dos datos: Xunta de Galicia · Axenda Cultura Galicia',url=source_url),
         status=status,original_start_date=original,
-        provenance=dict(language=raw.get('idioma'),node_id=raw.get('nid'),translation_id=raw.get('traducionId'),source_updated_at=raw.get('dataActualizacion'),external_category=category,original_dates=data,original_status=state,coordinate_space_id=location.get('espazoId'),coordinate_check='Source space ID + named venue + Galicia bounds; municipal fallback excluded',license='CC BY-SA 4.0',mapping_version=1))
+        provenance=dict(language=raw.get('idioma'),node_id=raw.get('nid'),translation_id=raw.get('traducionId'),source_updated_at=raw.get('dataActualizacion'),external_category=category,original_dates=data,original_status=state,coordinate_space_id=location.get('espazoId'),coordinate_check='Source space ID + named venue + Galicia bounds; municipal fallback excluded',license='CC BY-SA 4.0',mapping_version=3))
 
 
 def fetch_axenda(*,fetch_page=get_page,clock=now,page_size=100,fields=FIELDS):

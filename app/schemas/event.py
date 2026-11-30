@@ -108,7 +108,7 @@ class Candidate(StrictModel):
     occurrence_key: str=Field(default='',max_length=100,pattern=r'^[\w.:-]*$')
     title: str=Field(min_length=1,max_length=300)
     description: str | None=Field(default=None,max_length=20000)
-    category: Literal['music','festival','culture']='culture'
+    category: Literal['music','festival','performing-arts','exhibitions','culture']='culture'
     date: EventDate
     venue: Venue=Field(default_factory=Venue)
     price: Price=Field(default_factory=Price)

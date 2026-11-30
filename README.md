@@ -14,7 +14,7 @@ Las dos capturas muestran los mismos cinco conciertos del catálogo de la Xunta,
 | --- | --- |
 | ![Primera cartelera con el precio al pie de cada tarjeta](docs/capturas/cartelera-v1.png) | ![Cartelera actual con un vinilo y el precio en el talón de cada entrada](docs/capturas/cartelera-v2.png) |
 
-Cada categoría tiene un motivo que acompaña al evento hasta su ficha. Música lleva un vinilo, Cultura una arcada y Fiestas una guirnalda de banderines. Las entradas se inclinan al pasar el ratón y responden al toque en móvil. Con el movimiento reducido, el foco y el color indican la interacción.
+El botón **Todas** reúne las cinco categorías. El motivo de cada tarjeta acompaña al evento hasta su ficha. Música lleva un vinilo, Fiestas una guirnalda de banderines, Artes escénicas un telón, Exposiciones un cuadro y Cultura una arcada. Al volver de una ficha se conserva el filtro elegido.
 
 ## Ver la web y el backend
 

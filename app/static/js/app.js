@@ -17,11 +17,6 @@ const calendarLabel = new Intl.DateTimeFormat("es-ES", {
 });
 const eventLink = (id) => `${home}events/${encodeURIComponent(id)}${publicRoot ? "/" : ""}`;
 const storageKey = (key) => publicRoot ? `${publicRoot}:${key}` : key;
-const categories = {
-  music: "Música",
-  festival: "Fiestas",
-  culture: "Cultura",
-};
 const statuses = {
   cancelled: "Cancelado",
   postponed: "Aplazado",
@@ -54,6 +49,10 @@ if ($("#back")) {
   if (previous?.startsWith(home + filterSeparator)) $("#back").href = previous;
 }
 if ($("#cards")) {
+  const categories = Object.fromEntries(Array.from(
+    document.querySelectorAll("#categories button[data-category]"),
+    button => [button.dataset.category, button.textContent.trim()],
+  ));
   const icons = $("#card-icons").content;
   const icon = (name) => icons.querySelector(`[data-icon="${name}"]`).cloneNode(true);
   const params = new URLSearchParams(publicRoot ? location.hash.slice(1) : location.search);

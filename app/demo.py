@@ -7,9 +7,9 @@ def demo_events(clock):
     rows = [
         ("Noite de música atlántica · ejemplo", "music", "A Coruña", "Sala de ejemplo", "unknown", None, 0),
         ("Unha festa para toda a vila · ejemplo", "festival", "Vigo", "Plaza de ejemplo", "from", 1500, 1),
-        ("Mostra de ilustración galega · ejemplo", "culture", "Lugo", None, "free", 0, 0),
+        ("Mostra de ilustración galega · ejemplo", "exhibitions", "Lugo", None, "free", 0, 0),
         ("Sesión acústica de outono · ejemplo", "music", "Ourense", "Auditorio de ejemplo", "exact", 1500, 2),
-        ("Encontro de teatro e historias do mar cun título moi longo · ejemplo", "culture", "Santiago de Compostela", None, "unknown", None, 3),
+        ("Encontro de teatro e historias do mar cun título moi longo · ejemplo", "performing-arts", "Santiago de Compostela", None, "unknown", None, 3),
         ("Concerto aprazado · ejemplo", "music", "A Coruña", None, "unknown", None, 4),
         ("Festa cancelada · ejemplo", "festival", "Vigo", None, "unknown", None, 5),
     ]

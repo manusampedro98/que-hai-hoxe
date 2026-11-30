@@ -2,7 +2,8 @@ from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Madrid")
-CATEGORIES = {"music": "Música", "festival": "Fiestas", "culture": "Cultura"}
+CATEGORIES = {"music": "Música", "festival": "Fiestas", "performing-arts": "Artes escénicas",
+              "exhibitions": "Exposiciones", "culture": "Cultura"}
 STATUSES = {"scheduled": "Programado", "cancelled": "Cancelado", "postponed": "Aplazado", "unknown": "Estado no confirmado"}
 
 

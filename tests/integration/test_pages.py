@@ -32,6 +32,7 @@ def test_public_pages_reuse_templates_and_minimise_data(tmp_path):
     venues = pages.venue_directory({"listaTermos": [SPACE], "totalResultados": 1})
     catalogue = pages.public_catalogue([candidate], venues, CHECKED)
     event = catalogue["events"][0]
+    assert event["category"] == "music"
     assert event["venue"]["coordinates_verified"]
     assert event["source_updated_at"] == "2026-10-27 14:00:00"
     assert {"description", "tickets_url", "provenance", "external_id"}.isdisjoint(event)
@@ -41,6 +42,7 @@ def test_public_pages_reuse_templates_and_minimise_data(tmp_path):
     assert f'src="{BASE}static/art/costa-atlantica.png"' in (tmp_path / "index.html").read_text(encoding="utf-8")
     detail = (tmp_path / "events" / event["id"] / "index.html").read_text(encoding="utf-8")
     assert "Música &amp; cultura" in detail and "Texto editorial da fonte" not in detail
+    assert '<article class="detail" data-category="music">' in detail
     assert f'href="{BASE}"' in detail
     (tmp_path / "internal.txt").write_text("Solo de uso local", encoding="utf-8")
     with pytest.raises(ValueError, match="lista"):
