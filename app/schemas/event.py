@@ -108,6 +108,10 @@ class Candidate(StrictModel):
     occurrence_key: str=Field(default='',max_length=100,pattern=r'^[\w.:-]*$')
     title: str=Field(min_length=1,max_length=300)
     description: str | None=Field(default=None,max_length=20000)
+    summary: str | None=Field(default=None,max_length=240)
+    audience: list[str]=Field(default_factory=list)
+    registration_required: bool | None=None
+    registration_note: str | None=Field(default=None,max_length=2000)
     category: Literal['music','festival','performing-arts','exhibitions','culture']='culture'
     date: EventDate
     venue: Venue=Field(default_factory=Venue)
@@ -118,7 +122,14 @@ class Candidate(StrictModel):
     original_start_date: date | None=None
     provenance: dict=Field(default_factory=dict)
     _tickets=field_validator('tickets_url',mode='before')(public_link)
-    _texts=field_validator('title','description',mode='before')(clean_text)
+    _texts=field_validator('title',mode='before')(clean_text)
+
+    @field_validator('description', mode='before')
+    @classmethod
+    def paragraphs(cls, value):
+        if isinstance(value, str):
+            return '\n\n'.join(clean_text(line) for line in value.splitlines() if line.strip()) or None
+        return value
 
     def dto(self,event_id,verified):
         d=self.model_dump(mode='json',exclude={'external_id','occurrence_key','provenance'})

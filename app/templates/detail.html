@@ -16,7 +16,15 @@
     {% if event.venue.address %}<small>{{ event.venue.address }}</small>{% endif %}</dd></div>
   <div><dt>{{ icon("ticket") }}Precio</dt><dd><span class="price">{{ price_label(event.price) }}</span>{% if event.price.type == 'unknown' %}<small>Precio no disponible</small>{% endif %}</dd></div>
 </dl>
-{% if not static_site %}<h2>Sobre este plan</h2><p class="description">{{ event.description or 'Descripción no disponible.' }}</p>{% endif %}
+{% if event.description or event.audience or event.registration_required or not static_site %}
+<section aria-labelledby="sobre"><h2 id="sobre">Sobre este plan</h2>
+{% if event.description %}<p class="description">{{ event.description }}</p>{% elif not static_site %}<p>Descripción no disponible.</p>{% endif %}
+{% if event.audience %}<p class="audience"><strong>Público:</strong> {{ event.audience|join(' · ') }}</p>{% endif %}
+{% if event.registration_required %}<div class="registration-note"><h3>Requiere inscripción previa</h3>
+{% if event.registration_note %}<p class="description">{{ event.registration_note }}</p>{% endif %}
+{% if event.source.url %}<p><a href="{{ event.source.url }}" target="_blank" rel="noopener noreferrer">Consultar las condiciones en la ficha oficial</a></p>{% endif %}
+</div>{% endif %}</section>
+{% endif %}
 <section class="provenance"><h2>Información de origen</h2><p>{{ event.source.name }}</p>
 <p>Última verificación: {% if event.last_verified_at %}<time datetime="{{ event.last_verified_at }}">{{ event.last_verified_at|timestamp_label }}</time>{% elif demo %}Datos de demostración{% else %}No disponible{% endif %}</p>
 {% if static_site and event.source_updated_at %}<p>Actualizado en la fuente: <time datetime="{{ event.source_updated_at|replace(' ', 'T') }}">{{ event.source_updated_at|timestamp_label }}</time></p>{% endif %}

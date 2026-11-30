@@ -15,6 +15,7 @@ from urllib.parse import unquote, urlsplit
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from app.importers.axenda import FIELDS, fetch_axenda
+from app.importers.axenda_text import activity_summary, excerpt
 from app.importers.transport import HOST, SourceError, get_spaces
 from app.services import CATEGORIES, STATUSES, TZ, date_label, now, overlaps, price_label, sort_key, timestamp_label
 
@@ -22,7 +23,6 @@ PACKAGE = Path(__file__).resolve().parent
 DATASET = "https://abertos.xunta.gal/catalogo/cultura-ocio-deporte/-/dataset/0045/axenda-cultura-galicia"
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 SOURCE_NAME = "Fonte dos datos: Xunta de Galicia · Axenda Cultura Galicia"
-PUBLIC_FIELDS = ",".join(field for field in FIELDS.split(",") if field not in {"entrada", "corpo"})
 PUBLIC_CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' "
     "https://www.ign.es/wmts/ign-base; connect-src 'self'; base-uri 'none'; form-action 'none'"
@@ -75,6 +75,23 @@ def public_text(value):
     if any(unicodedata.category(character).startswith("C") for character in text):
         return None
     return text
+
+
+PHONE = re.compile(r"(?<!\w)(?:\+34[ .-]*)?[6789](?:[ .-]*\d){8}(?:\s*/\s*\d{1,9})*(?!\d)")
+BOOKING_CONTACT = re.compile(r"[\w.+%-]+@[\w.-]+\.[\w-]+|(?:https?://|www\.)[^\s<>()]+", re.I)
+STREET = re.compile(r"\b(?:rúa|calle|avenida|avda\.|estrada|travesía)\s+(?:[A-ZÁÉÍÓÚÑ]|d[aeo]\s)", re.I)
+
+
+def public_paragraphs(value, limit, booking=False):
+    paragraphs = []
+    for line in (value or "").splitlines():
+        if booking:
+            line = PHONE.sub("(ver ficha oficial)", line)
+            line = BOOKING_CONTACT.sub("(ver ficha oficial)", line)
+        text = public_text(line)
+        if text and not STREET.search(text) and not re.search(r"<[^>]+>", text):
+            paragraphs.append(text)
+    return excerpt("\n\n".join(paragraphs), limit) or None
 
 
 def event_url(value):
@@ -144,8 +161,14 @@ def public_catalogue(candidates, venues, checked):
         updated = source_timestamp(stamp)
         if stamp and not updated:
             raise SourceError("Cambió el formato de fecha de actualización de la fuente")
+        description = public_paragraphs(candidate.description, 1600)
         event = {
             "id": event_id, "title": title, "category": candidate.category, "status": candidate.status,
+            "description": description, "summary": activity_summary(description, title),
+            "audience": [label for item in candidate.audience if (label := public_text(item))],
+            "registration_required": candidate.registration_required is True,
+            "registration_note": public_paragraphs(candidate.registration_note, 1200, booking=True)
+                                 if candidate.registration_required else None,
             "date": candidate.date.model_dump(mode="json"),
             "original_start_date": candidate.original_start_date.isoformat() if candidate.original_start_date else None,
             "venue": public_venue(candidate, venues),
@@ -163,7 +186,7 @@ def public_catalogue(candidates, venues, checked):
         "last_successful_import_at": checked.isoformat(),
         "attribution": {"source": "Xunta de Galicia · Axenda de Cultura de Galicia", "url": DATASET,
                         "license": "CC BY-SA 4.0", "license_url": LICENSE,
-                        "changes": "Selección de campos, categorías y fechas normalizadas; verificación de recintos."},
+                        "changes": "Selección y extractos de la descripción oficial, público y condiciones de inscripción. Categorías y fechas normalizadas. Verificación de recintos."},
     }
 
 
@@ -203,7 +226,7 @@ def main(argv=None):
     if output.exists():
         parser.error("La salida debe ser nueva; el catálogo anterior se conserva.")
     try:
-        candidates, rejected = fetch_axenda(fields=PUBLIC_FIELDS)
+        candidates, rejected = fetch_axenda(fields=FIELDS)
         if rejected:
             raise SourceError("La fuente contiene registros incompatibles; se conserva la edición anterior")
         venues = venue_directory(get_spaces(time.monotonic() + 45))

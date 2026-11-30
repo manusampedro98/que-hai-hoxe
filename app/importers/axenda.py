@@ -7,6 +7,7 @@ from datetime import datetime,timedelta,timezone
 from html.parser import HTMLParser
 from app.importers.transport import get_page,SourceError
 from app.importers.manual import validate_candidates
+from app.importers.axenda_text import activity_fields
 from app.services import now,TZ
 
 # IDs confirmed against the live official taxonomies on 2026-10-28.
@@ -45,7 +46,7 @@ CULTURE_PREFIX = re.compile(
     r'contos?|cuentos?|contacontos|cuentacuentos|'
     r'recita(?:l(?:es)?|is)\s+poetic[oa]s?|opera\s+prima)\b'
 )
-FIELDS='id,nid,traducionId,idioma,data,dataOrixinal,estado,lugarCelebracion,titulo,entrada,corpo,tipoEvento,tipoEntrada,url,dataActualizacion'
+FIELDS='id,nid,traducionId,idioma,data,dataOrixinal,estado,lugarCelebracion,titulo,entrada,corpo,tipoPublico,tipoEvento,tipoEntrada,url,dataActualizacion'
 
 
 class PlainText(HTMLParser):
@@ -63,7 +64,7 @@ class PlainText(HTMLParser):
         if tag in ('p','div','li'):self.parts.append('\n')
 
     def handle_data(self,data):
-        if not self.ignored:self.parts.append(data)
+        if not self.ignored:self.parts.append(re.sub(r'\s+', ' ', data))
 
 
 def plain(value):
@@ -146,11 +147,15 @@ def map_event(raw):
     verified=bool(valid_coord and location.get('espazoId') and location.get('nome'))
     category=raw.get('tipoEvento') or {}
     tid=category.get('tid')
-    free=any(isinstance(p,dict) and p.get('tid')==71 and p.get('nome')=='Entrada de balde' for p in (raw.get('tipoEntrada') or []))
+    entry_types = [entry for entry in raw.get('tipoEntrada') or [] if isinstance(entry, dict)]
+    free = any(entry.get('tid') == 71 and entry.get('nome') == 'Entrada de balde' for entry in entry_types)
+    registration = any(entry.get('tid') == 120 and entry.get('nome') == 'Inscrición previa' for entry in entry_types)
     source_url=raw.get('url')
-    description='\n\n'.join(filter(None,[plain(raw.get('entrada')),plain(raw.get('corpo'))])) or None
     title = plain(raw.get('titulo')) or ''
-    return dict(external_id=str(raw['id']),title=title,description=description,
+    audience = list(dict.fromkeys(item['nome'] for item in raw.get('tipoPublico') or []
+                                  if isinstance(item, dict) and isinstance(item.get('nome'), str) and item['nome'].strip()))
+    activity = activity_fields(title, plain(raw.get('entrada')), plain(raw.get('corpo')), audience, registration)
+    return dict(external_id=str(raw['id']),title=title,**activity,
         category=event_category(tid, title),
         date=dict(start_date=first.date().isoformat(),end_date=finish.date().isoformat() if finish and finish>first else None,
             starts_at=None if date_only else first.isoformat(),ends_at=finish.isoformat() if finish and finish>first and not date_only else None,precision='date' if date_only else 'datetime'),

@@ -135,8 +135,18 @@ if ($("#cards")) {
     const venue = element("p");
     const location = [e.venue.municipality, e.venue.name].filter(Boolean).join(" · ");
     venue.append(icon("pin"), element("span", location || "Ubicación no disponible"));
-    body.append(title, date, venue);
+    body.append(title);
+    const summary = Object.hasOwn(e, "summary") ? e.summary : e.description;
+    if (summary && summary !== e.title) {
+      const excerpt = summary.length > 180
+        ? summary.slice(0, 180).replace(/\s+\S*$/, "").trimEnd() + "…"
+        : summary;
+      body.append(element("p", excerpt, "card-summary"));
+    }
+    body.append(date, venue);
     const price = element("div", undefined, "price-row");
+    if (e.registration_required === true)
+      price.append(element("span", "Inscripción previa", "registration-badge"));
     const arrow = element("span", undefined, "card-arrow");
     arrow.append(icon("arrow"));
     price.append(

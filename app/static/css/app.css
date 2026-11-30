@@ -263,6 +263,10 @@ fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
 .card p { display: flex; align-items: flex-start; gap: 8px; font-size: .88rem; color: var(--muted); }
 .card p .icon { width: 15px; height: 15px; margin-top: .23em; }
 .card p + p { margin-top: 6px; }
+.card .card-summary { color: var(--text); margin-bottom: 12px; }
+.registration-note { margin-top: 16px; padding: 10px 14px; border-left: 3px solid var(--category); }
+.registration-note h3 { margin: 0 0 4px; color: var(--category); font-size: 1rem; }
+.audience, .registration-note p + p { margin-top: 10px; }
 .state { color: var(--primary); font-weight: 650; font-size: .82rem; }
 .card .state { display: inline-flex; vertical-align: middle; align-items: center; gap: 5px; margin-left: 10px; color: var(--muted); }
 .card .state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -282,6 +286,18 @@ fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
 }
 .price-row .category-art { border-top-right-radius: calc(var(--radius) - 1px); }
 .price-row .price-label { margin-top: auto; padding: 8px 4px 0; }
+.price-row .registration-badge {
+  margin: auto 3px 0;
+  padding: 4px;
+  border-radius: 5px;
+  background: var(--ticket-ink);
+  color: var(--ticket-paper);
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.registration-badge + .price-label { margin-top: 0; padding-top: 3px; }
 .price-row .price { color: inherit; line-height: 1.2; padding-inline: 4px; font-variant-numeric: tabular-nums; }
 .price-label { color: inherit; font-size: .72rem; }
 .price { font-size: 1.1rem; font-weight: 750; color: var(--category); }

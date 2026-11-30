@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 
-from app.pages import ADDRESS, ASSETS, DATASET, LICENSE, PUBLIC_CSP, event_url, public_text, site_root
+from app.pages import ADDRESS, ASSETS, DATASET, LICENSE, PUBLIC_CSP, event_url, public_text, public_paragraphs, site_root
 
 PRIVATE = {
     "local profile path": re.compile(r"(?:[A-Z]:[\\/]+Users[\\/]|/home/[\w.-]+/|\\\\(?:[A-Z]:)?[\\/]Users[\\/])", re.I),
@@ -103,7 +103,17 @@ def audit_site(root, base):
     expected.update("static/" + asset for asset in ASSETS)
     event_urls = set()
     for event in data["events"]:
-        assert_keys(event, "id title category status date original_start_date venue price source source_updated_at last_verified_at")
+        assert_keys(event, "id title category status date original_start_date venue price source source_updated_at last_verified_at description summary audience registration_required registration_note")
+        if type(event["registration_required"]) is not bool or (event["registration_note"] and not event["registration_required"]):
+            raise ValueError("Condiciones de inscripción incoherentes")
+        if not isinstance(event["audience"], list) or any(not isinstance(label, str) or not label or public_text(label) != label for label in event["audience"]):
+            raise ValueError("Público destinatario inválido")
+        for field, limit in (("description", 1600), ("summary", 180), ("registration_note", 1200)):
+            value = event[field]
+            if value is not None and (not isinstance(value, str) or public_paragraphs(value, limit) != value):
+                raise ValueError("Texto editorial fuera de la selección pública")
+        if event["summary"] and not event["description"]:
+            raise ValueError("Resumen sin descripción")
         assert_keys(event["date"], "start_date end_date starts_at ends_at timezone precision")
         assert_keys(event["venue"], "municipality name latitude longitude coordinates_verified")
         assert_keys(event["price"], "type amount_minor currency")
