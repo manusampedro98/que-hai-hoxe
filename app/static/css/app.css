@@ -406,6 +406,10 @@ footer {
 .provenance p + p { margin-top: 8px; }
 .provenance .button { margin: 18px 6px 0 0; }
 @media (max-width: 767px) {
+  .results-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; }
+  .results-heading h2 { font-size: clamp(1.25rem, 5.3vw, 1.9rem); overflow-wrap: anywhere; }
+  .results-heading .view-switch { flex-wrap: nowrap; }
+  .results-heading .view-switch button { padding-inline: 8px; }
   .brand { padding: 6px 0; }
   .intro { margin: 12px 0; }
   .intro::before {
@@ -437,6 +441,8 @@ footer {
   .detail-print { position: absolute; top: 9px; right: 0; width: 68px; border: 0; }
 }
 @media (max-width: 420px) {
+  .results-heading #clear { width: 44px; padding: 0; }
+  .results-heading #clear span { display: none; }
   .brand p { font-size: .79rem; }
   .card-body { padding: 16px; }
   #categories .icon { width: 18px; height: 18px; }
