@@ -58,7 +58,7 @@ if ($("#cards")) {
   const params = new URLSearchParams(publicRoot ? location.hash.slice(1) : location.search);
   const state = {
     q: (params.get("q") || "").slice(0, 120),
-    municipality: params.get("municipality") || "",
+    municipality: (params.get("municipality") || "").slice(0, 120),
     category: params.get("category") || "",
     period: params.get("period") || "week",
     view: params.get("view") === "map" ? "map" : "list",
@@ -73,6 +73,7 @@ if ($("#cards")) {
     retryAfter = 0,
     serverOffset = 0;
   $("#search").value = state.q;
+  $("#municipality").value = state.municipality;
   const mapView = createMapView({
     eventLink,
     consentKey: storageKey("qhh-map-consent"),
@@ -254,17 +255,6 @@ if ($("#cards")) {
       fetched = Date.now();
       serverOffset = publicRoot ? 0 : new Date(data.server_now).getTime() - Date.now();
       fetchedDay = localDay(new Date(fetched + serverOffset));
-      const select = $("#municipality");
-      select.replaceChildren(new Option("Todos los municipios", ""));
-      [...new Set(data.events.map((e) => e.venue.municipality).filter(Boolean))]
-        .sort((a, b) => a.localeCompare(b, "es"))
-        .forEach((name) => select.add(new Option(name, name)));
-      if (
-        state.municipality &&
-        !Array.from(select.options).some((o) => o.value === state.municipality)
-      )
-        select.add(new Option(state.municipality, state.municipality));
-      select.value = state.municipality;
       render();
       const saved = Number(storage.get("qhh-scroll"));
       if (saved) {
@@ -289,17 +279,16 @@ if ($("#cards")) {
     }
   }
   let debounce;
-  $("#search").addEventListener("input", () => {
+  function filterText() {
     clearTimeout(debounce);
     debounce = setTimeout(() => {
       state.q = $("#search").value;
+      state.municipality = $("#municipality").value;
       render();
     }, 180);
-  });
-  $("#municipality").addEventListener("change", () => {
-    state.municipality = $("#municipality").value;
-    render();
-  });
+  }
+  $("#search").addEventListener("input", filterText);
+  $("#municipality").addEventListener("input", filterText);
   for (const [id, key] of [
     ["dates", "period"],
     ["categories", "category"],

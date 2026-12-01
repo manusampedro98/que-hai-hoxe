@@ -97,6 +97,8 @@ assert(!matches(atEleven, { ...state, q: "10:00" }, "2026-10-28"));
 assert(!matches(event, { ...state, q: "11:00" }, "2026-10-28"));
 assert(!matches(atEleven, { ...state, q: "24:00" }, "2026-10-28"));
 assert(!matches(atEleven, { ...state, q: "11:60" }, "2026-10-28"));
+assert(matches(event, { ...state, municipality: "corun" }, "2026-10-28"));
+assert(!matches(event, { ...state, municipality: "vigo" }, "2026-10-28"));
 const early = {
   ...atEleven,
   date: { ...event.date, starts_at: "2026-10-28T07:30:00Z" },

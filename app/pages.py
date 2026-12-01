@@ -31,6 +31,7 @@ ASSETS = (
     "art/costa-atlantica.png",
     "css/app.css",
     "icons/radar.svg",
+    "icons/agenda.svg",
     "js/app.js",
     "js/card-motion.js",
     "js/map.js",

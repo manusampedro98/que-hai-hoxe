@@ -75,7 +75,7 @@ export function matches(event, state, today) {
       ).includes(query);
   return (
     overlap &&
-    (!state.municipality || event.venue.municipality === state.municipality) &&
+    normalize(event.venue.municipality).includes(normalize(state.municipality)) &&
     (!state.category || event.category === state.category) &&
     textMatches
   );

@@ -1,25 +1,26 @@
 {% extends "base.html" %}
-{% from "icons.html" import icon %}
+{% from "icons.html" import icon with context %}
 {% from "category_art.html" import print_art %}
+{% block preload %}<link rel="preload" as="image" href="{{ site_root|default('/') }}static/art/costa-atlantica.png" fetchpriority="high">{% endblock %}
 {% block content %}
 <section class="intro">
   <div class="intro-copy">
-    <p class="eyebrow">{{ icon("sun") }} Agenda cultural</p>
+    <p class="eyebrow">{{ icon("sun") }} Cartelera cultural</p>
     <h1>Galicia<br><em>tiene un plan.</em></h1>
     <p>Música, fiestas y cultura. Tú eliges dónde y cuándo.</p>
   </div>
-  <img class="cover-art" src="{{ site_root|default('/') }}static/art/costa-atlantica.png" width="1200" height="600" alt="" fetchpriority="high">
 </section>
+<div class="agenda-layout">
 <section class="filters" aria-label="Filtrar eventos">
   <div class="search-row">
     <div>
       <label for="municipality">Municipio</label>
-      <div class="input-wrap">{{ icon("pin") }}<select id="municipality"><option value="">Todos los municipios</option></select></div>
+      <div class="input-wrap">{{ icon("pin") }}<input id="municipality" type="search" maxlength="120" placeholder="Escribe un municipio" autocomplete="off"></div>
     </div>
     <div>
       <label for="search">Buscar un plan</label>
-      <div class="input-wrap">{{ icon("search") }}<input id="search" type="search" maxlength="120" placeholder="Título, recinto, municipio u hora" aria-describedby="search-help" autocomplete="off"></div>
-      <small id="search-help">Hora de inicio en Galicia, p. ej. 11:00 · Máximo 120 caracteres</small>
+      <div class="input-wrap">{{ icon("search") }}<input id="search" type="search" maxlength="120" placeholder="Título, recinto u hora" aria-describedby="search-help" autocomplete="off"></div>
+      <small id="search-help">Hora local de Galicia, p. ej. 11:00.</small>
     </div>
   </div>
   <div class="filter-row">
@@ -32,7 +33,7 @@
     </fieldset>
     <fieldset class="category-filter"><legend>Categoría</legend>
       <div class="chips" id="categories">
-        <button type="button" data-value="" aria-pressed="true">Todas</button>
+        <button type="button" data-value="" aria-pressed="true">{{ icon('all') }}Todas</button>
         {% for value, label in categories.items() %}
         <button type="button" data-value="{{ value }}" data-category="{{ value }}" aria-pressed="false">{{ icon(value) }}{{ label }}</button>
         {% endfor %}
@@ -42,7 +43,7 @@
 </section>
 <section aria-labelledby="results-title" class="results">
   <div class="results-heading">
-    <div><p class="eyebrow">Cartelera</p><h2 id="results-title" aria-live="polite">Buscando eventos…</h2></div>
+    <div><h2 id="results-title" aria-live="polite">Buscando eventos…</h2></div>
     <button class="text-button" id="clear" type="button">{{ icon("reset") }}Borrar filtros</button>
     <div class="view-switch" role="group" aria-label="Vista de resultados" hidden>
       <button type="button" data-view="list" aria-pressed="true">{{ icon("list") }}Lista</button>
@@ -55,8 +56,9 @@
   <p id="freshness" class="freshness"></p>
   <p class="source-note">El catálogo recoge una selección de eventos de Galicia. Confirma los detalles con la fuente antes de desplazarte.</p>
 </section>
+</div>
 <template id="card-icons">
-  {% for name in categories|list + ['calendar', 'pin', 'arrow'] %}{{ icon(name) }}{% endfor %}
+  {% for name in categories|list + ['calendar', 'pin', 'arrow', 'zoom-in', 'zoom-out', 'close'] %}{{ icon(name) }}{% endfor %}
   {% for category in categories %}{{ print_art(category) }}{% endfor %}
 </template>
 <noscript><p>Activa JavaScript para buscar y filtrar el catálogo{% if not static_site %} local{% endif %}.</p></noscript>

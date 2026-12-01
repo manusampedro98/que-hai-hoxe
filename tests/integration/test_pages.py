@@ -39,8 +39,8 @@ def test_public_pages_reuse_templates_and_minimise_data(tmp_path):
     assert event["summary"] == event["description"] == "Texto editorial da fonte"
     assert pages.public_catalogue([candidate], venues, CHECKED)["events"][0]["id"] == event["id"]
     pages.write_site(tmp_path, BASE, catalogue)
-    assert audit_site(tmp_path, BASE) == 22
-    assert f'src="{BASE}static/art/costa-atlantica.png"' in (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert audit_site(tmp_path, BASE) == 23
+    assert f'as="image" href="{BASE}static/art/costa-atlantica.png"' in (tmp_path / "index.html").read_text(encoding="utf-8")
     detail = (tmp_path / "events" / event["id"] / "index.html").read_text(encoding="utf-8")
     assert "Música &amp; cultura" in detail and "Texto editorial da fonte" in detail
     assert "Requiere inscripción previa" not in detail

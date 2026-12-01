@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "icons.html" import icon %}
+{% from "icons.html" import icon with context %}
 {% from "category_art.html" import print_art %}
 {% block title %}{{ event.title if event else 'Evento no encontrado' }} · Que Hai Hoxe?{% endblock %}
 {% block content %}

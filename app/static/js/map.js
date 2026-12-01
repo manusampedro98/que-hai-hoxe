@@ -20,6 +20,12 @@ export function createMapView({ getView, setView, onDetail, eventLink, consentKe
   cards.before(host);
   host.append(document.querySelector("#map-ui").content.cloneNode(true));
   const $ = (id) => host.querySelector("#" + id);
+  function controlIcon(button, name, label) {
+    const icon = document.querySelector("#card-icons").content.querySelector('[data-icon="' + name + '"]');
+    button.replaceChildren(icon.cloneNode(true));
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
   let map,
     markers,
     L,
@@ -131,6 +137,11 @@ export function createMapView({ getView, setView, onDetail, eventLink, consentKe
         fadeAnimation: false,
         markerZoomAnimation: false,
       }).setView([42.8, -8.2], 7);
+      controlIcon(host.querySelector(".leaflet-control-zoom-in"), "zoom-in", "Acercar mapa");
+      controlIcon(host.querySelector(".leaflet-control-zoom-out"), "zoom-out", "Alejar mapa");
+      map.on("popupopen", ({popup}) => {
+        controlIcon(popup.getElement().querySelector(".leaflet-popup-close-button"), "close", "Cerrar ficha del mapa");
+      });
       map.attributionControl.setPrefix(false);
       tileFailed = false;
       warning("Cargando mapa de fondo…");

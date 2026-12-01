@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="sun" viewBox="0 0 24 24">
+    <path d="M2.5 16.5h19M7 16a5.2 5.2 0 0 1 10.4 0M12.2 3.2v2.5M4.6 7.3l1.8 1.8m13.4-1.8L18 9.1M4 20c2.4-1.8 4 .9 6.5 0s3.7-.9 6.1 0c1.3.5 2.4.4 3.4-.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="all" viewBox="0 0 24 24">
+    <path d="M3.3 4.5h7v6h-7zM14 4.5h6.7v6H14zM3.3 14h7v6h-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 14h6.7v6H14z" fill="currentColor"/>
+  </symbol>
+  <symbol id="music" viewBox="0 0 24 24">
+    <path d="M17.9 7.9a8.6 8.6 0 1 1-5.7-4.5M6.4 12.2a5.2 5.2 0 0 1 4.8-5.4M16.4 13.2l2.9-3.1V3.9h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.5 12a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="festival" viewBox="0 0 24 24">
+    <path d="M2 5.5q10.5 5.4 20 .2M3.5 6.5l.8 8 4.4-6.2m6.3.3 4.1 5.8 1.2-7.9M5 19q6-2 14 .3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9.3 8.4l2.7 8.2 2.7-8.1z" fill="currentColor"/>
+  </symbol>
+  <symbol id="performing-arts" viewBox="0 0 24 24">
+    <path d="M2.8 4.5h18.4M4 6v14m16-14v14M4 6.5q1 6.8 5.9 7.2Q6 16.2 6.7 20m13.3-13.5q-1 6.8-5.9 7.2 3.9 2.5 3.2 6.3M3 20.5h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5 5.5q3.5 6.6 7 .9 3.5 5.7 7-.9z" fill="currentColor"/>
+  </symbol>
+  <symbol id="exhibitions" viewBox="0 0 24 24">
+    <path d="M3 7h18v13H3zM6 17l3.8-4 3 2 2.5-2.7L18 16M8 6.7l4-3 4 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16.1 10.4a1.3 1.3 0 1 1-2.6 0 1.3 1.3 0 0 1 2.6 0Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="culture" viewBox="0 0 24 24">
+    <path d="M3.5 18.5V10a8.5 8.5 0 0 1 17 0v8.5M7 18.5V10a5 5 0 0 1 10 0v8.5M2.3 21h19.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10.1 18.6v-8a1.9 1.9 0 0 1 3.8 0v8z" fill="currentColor"/>
+  </symbol>
+  <symbol id="calendar" viewBox="0 0 24 24">
+    <path d="M4 6h16v14H4zM8 3.2v5m8-5v5M4.5 10.4h15M13.8 14.5h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M7 13h3.8v3.8H7z" fill="currentColor"/>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 24 24">
+    <path d="M18.5 9.6c0 4.4-6.5 10-6.5 10S5.5 14 5.5 9.6a6.5 6.5 0 0 1 13 0ZM6.5 21h11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14.4 9.5a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="search" viewBox="0 0 24 24">
+    <path d="M15.9 10a6.4 6.4 0 1 1-12.8 0 6.4 6.4 0 0 1 12.8 0ZM14 15.1l2.2 2.2M6.8 9.8a3.1 3.1 0 0 1 3-3.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15.2 17.4l2.2-2.2 4.2 4.2-2.2 2.2z" fill="currentColor"/>
+  </symbol>
+  <symbol id="reset" viewBox="0 0 24 24">
+    <path d="M3.3 5.6v5.3h5.3M3.8 10.1a8.1 8.1 0 1 1 2.8 8.8M10.1 14h5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="list" viewBox="0 0 24 24">
+    <path d="M8.5 5.5h12M8.5 12h9M8.5 18.5h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M3 4h3v3H3zm0 6.5h3v3H3zm0 6.5h3v3H3z" fill="currentColor"/>
+  </symbol>
+  <symbol id="map" viewBox="0 0 24 24">
+    <path d="M2.8 6.8l6.1-3.2 6.2 2.7 6.1-2.7v14l-6.1 3-6.2-2.8-6.1 2.8zM9 4.3v13M15 7v12.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ticket" viewBox="0 0 24 24">
+    <path d="M2.7 6.2h18.6v3.1a2.8 2.8 0 0 0 0 5.5v3H2.7v-3a2.8 2.8 0 0 0 0-5.5zM15 7v2m0 2v2m0 2v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M7.5 10.5h3.2v3H7.5z" fill="currentColor"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M3.3 12h15.2M13.1 5.8l6.8 6.2-6.8 6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="back" viewBox="0 0 24 24">
+    <path d="M20.6 11.8H5.4m5.4-6L4 11.8l6.8 6.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="external" viewBox="0 0 24 24">
+    <path d="M12 5H5v14h14v-7M10 14 20.3 3.7M14.5 3.7h5.8v5.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="zoom-in" viewBox="0 0 24 24">
+    <path d="M4 12h16M12 4v16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="zoom-out" viewBox="0 0 24 24">
+    <path d="M4 12h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24">
+    <path d="M5.5 5.5l13 13m0-13-13 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>

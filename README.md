@@ -4,7 +4,9 @@ Radar de eventos de Galicia con búsqueda por municipio, categoría, fecha y hor
 
 [**Ver la agenda en directo**](https://manusampedro98.github.io/que-hai-hoxe/)
 
-![Portada de Que Hai Hoxe? con la costa ilustrada y los filtros de la agenda](docs/capturas/portada-v2.png)
+![Portada con el faro detrás del titular y los filtros a la izquierda de la cartelera](docs/capturas/portada-v2.png)
+
+En móvil, los campos de municipio y búsqueda están siempre a la vista. Escribe parte del municipio para filtrar los eventos. Los botones de fecha, categoría y vista muestran la selección en coral.
 
 ## Evolución del diseño
 
@@ -12,7 +14,7 @@ Las dos capturas muestran los mismos cinco conciertos del catálogo de la Xunta,
 
 | Primera versión | Frontend v2 |
 | --- | --- |
-| ![Primera cartelera con el precio al pie de cada tarjeta](docs/capturas/cartelera-v1.png) | ![Cartelera actual con un vinilo y el precio en el talón de cada entrada](docs/capturas/cartelera-v2.png) |
+| ![Primera cartelera con el precio al pie de cada tarjeta](docs/capturas/cartelera-v1.png) | ![Segunda cartelera con un vinilo y el precio en el talón de cada entrada](docs/capturas/cartelera-v2.png) |
 
 El botón **Todas** reúne las cinco categorías. El motivo de cada tarjeta acompaña al evento hasta su ficha. Música lleva un vinilo, Fiestas una guirnalda de banderines, Artes escénicas un telón, Exposiciones un cuadro y Cultura una arcada. Al volver de una ficha se conserva el filtro elegido.
 
